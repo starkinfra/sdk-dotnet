@@ -1104,7 +1104,7 @@ Response response = listen();  // this is the method you made to get the events 
 
 StarkInfra.IssuingPurchase authorization = StarkInfra.IssuingPurchase.Parse(
     content: response.Content,
-    signature: response.Headers["Digital-Signature"]
+    signature: response.Headers["digital-signature"]  // .NET header collections ignore case
 );
 
 sendResponse(  // you should also implement this method
@@ -1947,7 +1947,7 @@ Response response = listen(); // this is your handler to listen for authorizatio
 
 StarkInfra.PixRequest request= StarkInfra.PixRequest.Parse(
     content: response.Content,
-    signature: response.Headers["Digital-Signature"]
+    signature: response.Headers["digital-signature"]  // .NET header collections ignore case
 )
 
 Console.WriteLine(request);
@@ -2076,7 +2076,7 @@ Response response = listen(); // this is your handler to listen for authorizatio
 
 StarkInfra.PixReversal reversal= StarkInfra.PixReversal.Parse(
     content: response.Content,
-    signature: response.Headers["Digital-Signature"]
+    signature: response.Headers["digital-signature"]  // .NET header collections ignore case
 )
 
 Console.WriteLine(reversal);
@@ -3306,7 +3306,7 @@ Response response = listen();  // this is the method you made to get the read re
 
 string uuid = StarkInfra.DynamicBrcode.Verify(
     uuid: response.Url.getParameter("uuid"),
-    signature: response.Headers["Digital-Signature"]
+    signature: response.Headers["digital-signature"]  // .NET header collections ignore case
 );
 ```
 
@@ -3321,6 +3321,7 @@ and with an HTTP status code 200.
 
 ```c#
 using System;
+using System.Collections.Generic;
 using StarkInfra;
 
 
@@ -3328,7 +3329,7 @@ Response response = listen();  // this is the method you made to get the read re
 
 string uuid = StarkInfra.DynamicBrcode.Verify(
     uuid: response.Url.getParameter("uuid"),
-    signature: response.Headers["Digital-Signature"]
+    signature: response.Headers["digital-signature"]  // .NET header collections ignore case
 );
 
 List<StarkInfra.Invoice> invoice = getMyInvoice(uuid); // you should implement this method to get the information of the BR code from its uuid
@@ -3365,6 +3366,7 @@ within 5 seconds and with an HTTP status code 200.
 
 ```c#
 using System;
+using System.Collections.Generic;
 using StarkInfra;
 
 
@@ -3372,7 +3374,7 @@ Response response = listen();  // this is the method you made to get the read re
 
 string uuid = StarkInfra.DynamicBrcode.Verify(
     uuid: response.Url.getParameter("uuid"),
-    signature: response.Headers["Digital-Signature"]
+    signature: response.Headers["digital-signature"]  // .NET header collections ignore case
 );
 
 List<StarkInfra.Invoice> invoice = getMyInvoice(uuid); // you should implement this method to get the information of the BR code from its uuid
@@ -5173,6 +5175,13 @@ Console.Write(webhook);
 It's easy to process events delivered to your Webhook endpoint.
 Remember to pass the signature header so the SDK can make sure it was StarkInfra that sent you the event.
 
+In the HTTP/2 protocol, header names always arrive in lowercase
+(RFC 9113 §8.2.1). Therefore, the signature header appears as
+`digital-signature` instead of `Digital-Signature`. When looking it up, do not
+distinguish between uppercase and lowercase letters, as in the example below;
+otherwise, your endpoint may reject valid events for considering the signature
+missing.
+
 ```c#
 using System;
 using StarkInfra;
@@ -5182,7 +5191,7 @@ Response response = listen();  // this is the method you made to get the events 
 
 StarkInfra.Event parsedEvent = StarkInfra.Event.Parse(
     content: response.Content,
-    signature: response.Headers["Digital-Signature"]
+    signature: response.Headers["digital-signature"]  // .NET header collections ignore case
 );
 
 if (parsedEvent.Subscription.Contains("pix-key") {
