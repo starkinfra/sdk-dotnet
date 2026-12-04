@@ -1104,7 +1104,7 @@ Response response = listen();  // this is the method you made to get the events 
 
 StarkInfra.IssuingPurchase authorization = StarkInfra.IssuingPurchase.Parse(
     content: response.Content,
-    signature: response.Headers["Digital-Signature"]
+    signature: new Dictionary<string, string>(response.Headers, StringComparer.OrdinalIgnoreCase)["digital-signature"]
 );
 
 sendResponse(  // you should also implement this method
@@ -1947,7 +1947,7 @@ Response response = listen(); // this is your handler to listen for authorizatio
 
 StarkInfra.PixRequest request= StarkInfra.PixRequest.Parse(
     content: response.Content,
-    signature: response.Headers["Digital-Signature"]
+    signature: new Dictionary<string, string>(response.Headers, StringComparer.OrdinalIgnoreCase)["digital-signature"]
 )
 
 Console.WriteLine(request);
@@ -2076,7 +2076,7 @@ Response response = listen(); // this is your handler to listen for authorizatio
 
 StarkInfra.PixReversal reversal= StarkInfra.PixReversal.Parse(
     content: response.Content,
-    signature: response.Headers["Digital-Signature"]
+    signature: new Dictionary<string, string>(response.Headers, StringComparer.OrdinalIgnoreCase)["digital-signature"]
 )
 
 Console.WriteLine(reversal);
@@ -3306,7 +3306,7 @@ Response response = listen();  // this is the method you made to get the read re
 
 string uuid = StarkInfra.DynamicBrcode.Verify(
     uuid: response.Url.getParameter("uuid"),
-    signature: response.Headers["Digital-Signature"]
+    signature: new Dictionary<string, string>(response.Headers, StringComparer.OrdinalIgnoreCase)["digital-signature"]
 );
 ```
 
@@ -3328,7 +3328,7 @@ Response response = listen();  // this is the method you made to get the read re
 
 string uuid = StarkInfra.DynamicBrcode.Verify(
     uuid: response.Url.getParameter("uuid"),
-    signature: response.Headers["Digital-Signature"]
+    signature: new Dictionary<string, string>(response.Headers, StringComparer.OrdinalIgnoreCase)["digital-signature"]
 );
 
 List<StarkInfra.Invoice> invoice = getMyInvoice(uuid); // you should implement this method to get the information of the BR code from its uuid
@@ -3372,7 +3372,7 @@ Response response = listen();  // this is the method you made to get the read re
 
 string uuid = StarkInfra.DynamicBrcode.Verify(
     uuid: response.Url.getParameter("uuid"),
-    signature: response.Headers["Digital-Signature"]
+    signature: new Dictionary<string, string>(response.Headers, StringComparer.OrdinalIgnoreCase)["digital-signature"]
 );
 
 List<StarkInfra.Invoice> invoice = getMyInvoice(uuid); // you should implement this method to get the information of the BR code from its uuid
@@ -5182,7 +5182,7 @@ Response response = listen();  // this is the method you made to get the events 
 
 StarkInfra.Event parsedEvent = StarkInfra.Event.Parse(
     content: response.Content,
-    signature: response.Headers["Digital-Signature"]
+    signature: new Dictionary<string, string>(response.Headers, StringComparer.OrdinalIgnoreCase)["digital-signature"]
 );
 
 if (parsedEvent.Subscription.Contains("pix-key") {
