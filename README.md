@@ -84,6 +84,7 @@ This SDK version is compatible with the Stark Infra API v2.
         - [Webhook](#create-a-webhook-subscription): Configure your webhook endpoints and subscriptions
         - [WebhookEvents](#process-webhook-events): Manage webhook events
         - [WebhookEventAttempts](#query-failed-webhook-event-delivery-attempts-information): Query failed webhook event deliveries
+        - [PublicKeys](#query-stark-infra-public-keys): Query the public keys used by Stark Infra to sign its messages
 - [Handling errors](#handling-errors)
 - [Help and Feedback](#help-and-feedback)
 
@@ -5330,6 +5331,25 @@ using StarkInfra;
 StarkInfra.Event.Attempt attempt = StarkInfra.Event.Attempt.Get("1616161616161616");
 
 Console.WriteLine(attempt);
+```
+
+### Query Stark Infra public keys
+
+Some of our responses, such as webhook messages, are signed with our private key. You can query the
+public keys used to verify these signatures. They are ordered from newest to oldest: the most recent one
+is currently in use by the API, and older ones can be used to verify older messages.
+
+```c#
+using System;
+using System.Collections.Generic;
+
+IEnumerable<StarkInfra.PublicKey> publicKeys = StarkInfra.PublicKey.Query(limit: 1);
+
+foreach (StarkInfra.PublicKey publicKey in publicKeys)
+{
+    Console.WriteLine(publicKey.Content);
+    Console.WriteLine(publicKey.Created);
+}
 ```
 
 # Request
