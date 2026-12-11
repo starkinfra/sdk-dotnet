@@ -451,7 +451,7 @@ namespace StarkInfra
         /// Parameters (required):
         /// <list>
         ///     <item>uuid [string]: unique uuid of the DynamicBrcode, passed as a path variable in the DynamicBrcode Read request. ex: "4e2eab725ddd495f9c98ffd97440702d"</item>
-        ///     <item>signature [string]: base-64 digital signature received at response header "Digital-Signature"</item>
+        ///     <item>signature [string]: base-64 digital signature received at response header "digital-signature"</item>
         /// </list>
         /// <br/>
         /// Parameters (optional):
