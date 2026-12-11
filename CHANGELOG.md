@@ -14,6 +14,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 ## [Unreleased]
 ### Added
+- PublicKey resource with Query and Page methods
 - templateReplacements optional parameter to CreditNote resource, with the values that fill the contract template placeholders. It is a StarkInfra.TemplateReplacements object (a dictionary of free keys) and a plain dictionary is still accepted. It comes right after rules in the CreditNote constructor, so a call that passes id or later parameters by position must pass them by name
 - IssuingCard.UpdateMulti method, to update several cards in one request (PATCH /v2/issuing-card)
 - holderName, holderTaxID and holderExternalID to the IssuingCard.Update patch data, to assign a holder to a pending card
