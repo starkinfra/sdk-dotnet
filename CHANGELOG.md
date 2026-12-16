@@ -52,6 +52,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - ChunkCount attribute to PixStatement resource
 - CashierBankCode, Description and Type attributes to StaticBrcode resource
 ### Changed
+- starkcore minimum version updated to 0.4.0
 - holderName, holderTaxID and holderExternalID are optional in the IssuingCard constructor, so a physical card can be created without a holder
 - IssuingProduct Settlement and Client attributes now hold the API's settlement and client; the fundingType and code values they used to hold moved to FundingType and Code
 - IssuingProduct constructor parameters to id, network, customerType, fundingType, holderType, code, client, settlement and created
